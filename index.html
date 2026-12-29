@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PKL.ID - Portal Monitoring Vokasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0b1938 0%, #102a63 52%, #1d4ed8 100%);
+    }
+    .grid-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="#beranda" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0b1938] to-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-900/15">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-base md:text-lg font-extrabold text-[#0b1938] leading-tight">PKL.ID</span>
+            <span class="block text-[11px] font-medium text-slate-500 leading-tight">Portal Monitoring Vokasi</span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+          <a href="#beranda" class="hover:text-[#0b1938] transition">Beranda</a>
+          <a href="#tentang" class="hover:text-[#0b1938] transition">Tentang</a>
+          <a href="#tujuan" class="hover:text-[#0b1938] transition">Tujuan</a>
+        </nav>
+
+        <!-- Tombol Aksi Desktop -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#unduh" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-[#0b1938] hover:bg-slate-50 transition">
+            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Unduh APK
+          </a>
+          <!-- Ganti href dengan link portal web kamu -->
+          <a href="https://pklid.freehosting.dev/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b1938] text-white text-sm font-semibold hover:bg-blue-900 shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+            </svg>
+            Masuk Portal
+          </a>
+        </div>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button id="menuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Buka menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3">
+      <a href="#beranda" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-700">Beranda</a>
+      <a href="#tentang" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-700">Tentang</a>
+      <a href="#tujuan" class="block py-2 text-sm font-semibold text-slate-700 hover:text-blue-700">Tujuan</a>
+      <div class="pt-2 grid grid-cols-2 gap-3">
+        <a href="#unduh" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-[#0b1938]">
+          Unduh APK
+        </a>
+        <!-- Ganti href dengan link portal web kamu -->
+        <a href="https://pklid.freehosting.dev/" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#0b1938] text-white text-sm font-semibold">
+          Masuk Portal
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Beranda / Hero Section -->
+  <section id="beranda" class="hero-gradient relative overflow-hidden text-white">
+    <div class="grid-pattern absolute inset-0 opacity-60"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Teks Kiri -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wide text-blue-100">
+            <span class="w-2 h-2 rounded-full bg-cyan-300"></span>
+            SMK JURUSAN 
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+            Belajar, Berkarya,<br />Siap Melangkah
+          </h1>
+          <p class="text-base sm:text-lg text-blue-100/90 max-w-xl leading-relaxed">
+            Pantau perjalanan Praktik Kerja Lapangan (PKL) kamu dalam satu portal. Akses presensi harian, pengisian logbook, hingga lembar penilaian berkala dengan mudah dan terstruktur.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <!-- Ganti href dengan link file APK kamu -->
+            <a href="https://link-download-apk-kamu.com/pkl-id.apk" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-[#0b1938] font-bold text-sm hover:bg-blue-50 shadow-lg shadow-slate-950/20 transition">
+              <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Unduh Aplikasi APK
+            </a>
+            <!-- Ganti href dengan link portal web kamu -->
+            <a href="https://pklid.freehosting.dev/" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition">
+              Masuk Portal Web
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+          <p class="text-xs text-blue-200/80">
+            Mendukung akses untuk Siswa, Guru Pembimbing, Pembimbing Industri, dan Administrator Sekolah.
+          </p>
+        </div>
+
+        <!-- Visual Kanan -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-300"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              </div>
+              <span class="text-xs font-medium text-blue-100">PKL.ID Mobile & Web</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="rounded-xl bg-[#0b1938]/70 border border-white/10 p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-lg bg-blue-500/30 flex items-center justify-center text-cyan-300 font-mono text-sm font-bold">
+                  &lt;/&gt;
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Presensi Harian</h3>
+                  <p class="text-xs text-blue-200">Catat kehadiran PKL tepat waktu.</p>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-[#0b1938]/70 border border-white/10 p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-lg bg-indigo-500/30 flex items-center justify-center text-indigo-200">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Logbook Aktivitas</h3>
+                  <p class="text-xs text-blue-200">Dokumentasikan proyek dan kegiatan harian.</p>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-[#0b1938]/70 border border-white/10 p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/30 flex items-center justify-center text-emerald-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Penilaian Berkala</h3>
+                  <p class="text-xs text-blue-200">Evaluasi transparan dari pembimbing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Section -->
+  <section id="tentang" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center mb-12 md:mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Tentang Platform</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0b1938]">
+          Satu Portal untuk Monitoring PKL yang Lebih Rapi
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+          PKL.ID dirancang khusus untuk membantu siswa SMK Jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) serta pihak sekolah dan industri dalam mengelola administrasi PKL secara digital.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 hover:border-blue-300 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-[#0b1938] mb-2">Presensi Digital</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Memudahkan pencatatan kehadiran siswa selama berada di lokasi industri tanpa perlu rekap manual yang memakan waktu.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 hover:border-blue-300 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-[#0b1938] mb-2">Logbook Terstruktur</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Siswa dapat mencatat aktivitas, progres proyek, dan kendala harian sehingga guru pembimbing dapat memantau perkembangan secara berkala.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 hover:border-blue-300 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-[#0b1938] mb-2">Lembar Penilaian</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mendukung pencatatan evaluasi kompetensi siswa secara berkala agar hasil akhir PKL terdokumentasi dengan jelas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tujuan Section -->
+  <section id="tujuan" class="py-16 md:py-24 bg-slate-50 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Tujuan Kami</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0b1938]">
+            Menghubungkan Siswa, Sekolah, dan Industri
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Dengan sistem yang terpusat, proses pendampingan Praktik Kerja Lapangan menjadi lebih transparan, cepat, dan mudah diakses kapan saja.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white border border-slate-200 p-5">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-[#0b1938] text-white text-xs font-bold items-center justify-center mb-3">01</span>
+            <h3 class="font-bold text-[#0b1938] mb-1">Efisiensi Administrasi</h3>
+            <p class="text-sm text-slate-600">Mengurangi penggunaan berkas fisik dalam pelaporan kehadiran dan jurnal kegiatan PKL.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-[#0b1938] text-white text-xs font-bold items-center justify-center mb-3">02</span>
+            <h3 class="font-bold text-[#0b1938] mb-1">Pemantauan Real-Time</h3>
+            <p class="text-sm text-slate-600">Mempermudah sekolah memantau aktivitas dan kedisiplinan siswa di tempat PKL.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-[#0b1938] text-white text-xs font-bold items-center justify-center mb-3">03</span>
+            <h3 class="font-bold text-[#0b1938] mb-1">Kesiapan Dunia Kerja</h3>
+            <p class="text-sm text-slate-600">Membiasakan siswa bekerja secara disiplin, terukur, dan terdokumentasi dengan baik.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-5">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-[#0b1938] text-white text-xs font-bold items-center justify-center mb-3">04</span>
+            <h3 class="font-bold text-[#0b1938] mb-1">Akses Multi-Perangkat</h3>
+            <p class="text-sm text-slate-600">Tersedia dalam bentuk aplikasi Android (APK) maupun portal web responsif.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Banner Unduh APK & Masuk Portal -->
+      <div id="unduh" class="mt-16 rounded-3xl hero-gradient p-8 md:p-12 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold">Siap Menggunakan PKL.ID?</h3>
+          <p class="mt-2 text-sm sm:text-base text-blue-100 max-w-xl">
+            Unduh aplikasi APK untuk kemudahan akses dari smartphone, atau langsung masuk ke portal web melalui tautan di samping.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <!-- Ganti href dengan link file APK kamu -->
+          <a href="https://link-download-apk-kamu.com/pkl-id.apk" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-[#0b1938] font-bold text-sm hover:bg-blue-50 transition">
+            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Unduh APK
+          </a>
+          <!-- Ganti href dengan link portal web kamu -->
+          <a href="https://link-portal-kamu.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/15 border border-white/30 text-white font-semibold text-sm hover:bg-white/25 transition">
+            Masuk Portal
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b1938] text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-700/60">
+        <!-- Kolom 1: Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white font-bold text-lg leading-tight">PKL.ID</h3>
+              <p class="text-xs text-slate-400">Portal Monitoring Vokasi</p>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed text-slate-400 max-w-sm">
+            Platform digital monitoring Praktik Kerja Lapangan (PKL) untuk siswa SMK Jurusan Pengembangan Perangkat Lunak dan Gim (PPLG).
+          </p>
+        </div>
+
+        <!-- Kolom 2: Tautan Cepat -->
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">Tautan Cepat</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#beranda" class="hover:text-white transition">Beranda</a></li>
+            <li><a href="#tentang" class="hover:text-white transition">Tentang</a></li>
+            <li><a href="#tujuan" class="hover:text-white transition">Tujuan</a></li>
+            <li><a href="#unduh" class="text-white font-semibold hover:text-blue-400 transition">Unduh APK</a></li>
+            <!-- Ganti href dengan link portal web kamu -->
+            <li><a href="https://pklid.freehosting.dev/" class="text-white font-semibold hover:text-blue-400 transition">Masuk Portal</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Bantuan -->
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-4">Bantuan</h4>
+          <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-5">
+            <div class="flex items-start gap-3">
+              <div class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                ?
+              </div>
+              <div>
+                <h5 class="text-white font-semibold text-sm mb-1">Kendala kredensial?</h5>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Hubungi Staf Administrasi / Kurikulum Sekolah Anda untuk verifikasi nomor induk dan pemulihan akun.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-slate-500">
+        &copy; 2026 PKL.ID - Portal Monitoring Vokasi. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Toggle Menu Mobile -->
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
